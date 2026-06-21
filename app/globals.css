@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", system-ui, sans-serif;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  background: theme("colors.surface.base");
+  color: theme("colors.sbi.ink");
+}
+
+::selection {
+  background: rgba(0, 185, 198, 0.25);
+}
+
+/* Thin, refined scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 31, 87, 0.18);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 31, 87, 0.3);
+  background-clip: padding-box;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/60;
+  }
+
+  .card {
+    @apply bg-surface-card rounded-2xl shadow-card border border-slate-100;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-sbi-accent/60;
+  }
+  .btn-primary {
+    @apply btn bg-sbi-blue text-white px-5 py-3 hover:bg-sbi-navy shadow-soft hover:shadow-lg;
+  }
+  .btn-accent {
+    @apply btn bg-sbi-accent text-sbi-ink px-5 py-3 hover:brightness-105 shadow-soft;
+  }
+  .btn-ghost {
+    @apply btn bg-white text-sbi-blue px-5 py-3 border border-slate-200 hover:bg-surface-muted;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-500;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sbi-ink outline-none transition focus:border-sbi-accent focus:ring-2 focus:ring-sbi-accent/30;
+  }
+}
+
+/* Subtle animated gradient used on hero surfaces */
+.hero-gradient {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(36, 81, 184, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(0, 185, 198, 0.16), transparent 55%),
+    linear-gradient(180deg, #0b1f57 0%, #0a1746 100%);
+}
