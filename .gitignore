@@ -29,3 +29,7 @@ next-env.d.ts
 
 # vercel
 .vercel
+
+# Submission artifacts — kept local, not pushed to the repo
+SUBMISSION.md
+*.docx
